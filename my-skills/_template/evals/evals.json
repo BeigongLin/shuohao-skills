@@ -1,0 +1,21 @@
+{
+  "skill_name": "your-skill-name",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "真实用户会怎么提出这个任务，包含背景、约束和目标。",
+      "expected_output": "应包含的结构、字段、格式、关键规则和边界说明。",
+      "files": [],
+      "assertions": [
+        {
+          "name": "output-contract",
+          "text": "输出包含输出契约要求的必备字段和固定结构。"
+        },
+        {
+          "name": "no-fabrication",
+          "text": "信息不足时明确留白或标注待核验，不虚构参数、引用或结论。"
+        }
+      ]
+    }
+  ]
+}
