@@ -1,21 +1,27 @@
 {
-  "skill_name": "your-skill-name",
+  "skill_name": "skill-template",
   "evals": [
     {
-      "id": 1,
-      "prompt": "真实用户会怎么提出这个任务，包含背景、约束和目标。",
-      "expected_output": "应包含的结构、字段、格式、关键规则和边界说明。",
-      "files": [],
+      "id": "eval-01",
+      "name": "basic-happy-path",
+      "prompt": "替换为真实用户会提出的基础任务描述。",
+      "expected_output": {
+        "must_include": ["必填章节或字段一", "必填章节或字段二"],
+        "must_not_include": ["禁忌内容或未经验证的信息"],
+        "format": "Markdown / JSON / HTML / 文件清单",
+        "notes": "记录验收时重点观察的流程、格式和边界。"
+      },
       "assertions": [
         {
-          "name": "output-contract",
-          "text": "输出包含输出契约要求的必备字段和固定结构。"
+          "text": "输入必填字段缺失时，不补造信息并明确列出缺口。",
+          "type": "rule"
         },
         {
-          "name": "no-fabrication",
-          "text": "信息不足时明确留白或标注待核验，不虚构参数、引用或结论。"
+          "text": "最终输出包含模板要求的全部章节和字段。",
+          "type": "format"
         }
-      ]
+      ],
+      "files": []
     }
   ]
 }

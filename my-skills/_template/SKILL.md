@@ -1,55 +1,57 @@
 ---
-name: your-skill-name
+name: skill-template
 version: 0.1.0
-description: 当用户提出【具体任务】、出现【触发场景/关键词】时使用本 Skill。覆盖【适用范围】；不处理【排除场景】。
+description: 替换为这个 Skill 负责做什么，以及什么时候应触发。写清真实用户说法、关键词和相近场景；例如：处理 XX 类资料整理、生成 XX 报告、执行 XX 流程时使用。
 ---
 
-# Your Skill Name
+# Skill 名称
 
-## 1. 适用范围
+## 1. 目标
 
-- 能处理：
-- 不处理：
-- 典型触发说法：
+用一句话说明本 Skill 要解决的问题，以及最终交付什么。
 
-## 2. 前置依赖
+## 2. 适用场景
 
-- 运行环境：
-- 必需工具或文件：
-- 输入格式：
+- 适用：
+- 不适用：
+- 相近但不应触发的场景：
 
-## 3. 执行流程
+## 3. 前置条件
 
-1. 接收并校验输入：
-2. 读取必要规则：
-3. 按固定流程处理：
-4. 生成输出：
-5. 自检格式、边界和禁忌项。
+- 输入资料：
+- 工具或依赖：
+- 环境要求：
+- 缺失时的降级处理：
 
-## 4. 输出契约
+## 4. 执行流程
 
-最终输出使用 `assets/output-template.md` 的结构：
+1. 接收并核对输入；缺少必要字段时先说明缺口，不补造信息。
+2. 按任务类型选择流程；判断依据写入 `references/rules.md`。
+3. 生成中间结果或结构化数据。
+4. 按 `assets/output-template.md` 输出最终结果。
+5. 对照 `evals/evals.json` 中的检查项复核格式、边界和禁忌。
 
-- 标题：
+## 5. 输出契约
+
+- 输出格式：Markdown / JSON / HTML / 文件清单（按实际选择）。
 - 必含字段：
-- 格式要求：
-- 禁止出现：
+- 禁含内容：
+- 文件命名与存放位置：
 
-## 5. 边界与降级
+## 6. 规则与边界
 
-- 信息不足时：
-- 输入格式错误时：
-- 依赖缺失时：
-- 相近但不属于本 Skill 的场景：
+- 确定性规则优先写入本文件；详细分支说明放到 `references/rules.md`。
+- 信息不足时标注“现有信息不足”，不要脑补参数、引用或结果。
+- 边界案例与降级写法见 `references/edge-cases.md`。
 
-## 6. 资源索引
+## 7. 引用资源
 
-- `references/rules.md`：详细业务规则和判断依据。
-- `references/edge-cases.md`：边界场景、反例和失败教训。
-- `assets/output-template.md`：默认输出模板。
-- `examples/example-01.md`：合格样例。
-- `evals/evals.json`：复测题目与期望结果。
+- `references/rules.md`：流程规则、判断分支、字段约束。
+- `references/edge-cases.md`：缺失输入、歧义、不支持场景的处理方式。
+- `assets/output-template.md`：最终输出模板。
+- `examples/example-01.md`：基准样例。
+- `evals/evals.json`：复测题目、期望输出和检查项。
 
-## 7. 示例
+## 8. 示例
 
-参见 `examples/example-01.md`。
+见 `examples/example-01.md`。
